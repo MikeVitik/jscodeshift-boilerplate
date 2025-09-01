@@ -1,0 +1,5 @@
+node_modules/
+dist/
+coverage/
+transforms/__testfixtures__/
+*.config.js
