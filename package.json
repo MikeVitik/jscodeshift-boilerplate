@@ -1,5 +1,5 @@
 {
-  "name": "linaria-decomission",
+  "name": "jscodeshift-boilerplate",
   "version": "0.1.0",
   "description": "Codemod scripts to migrate from Linaria CSS-in-JS to native CSS Modules",
   "main": "bin/linaria-decomission.js",

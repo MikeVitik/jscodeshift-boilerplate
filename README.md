@@ -1,38 +1,25 @@
-# Linaria Decomission
+# jscodeshift-boilerplate
 
-A codemod tool to migrate from [Linaria](https://github.com/callstack/linaria) CSS-in-JS to native CSS Modules.
+A boilerplate project for creating jscodeshift transformers with TypeScript support.
 
-## Installation
+## Features
 
-```bash
-npm install -g linaria-decomission
+- TypeScript support with strict type checking
+- Jest testing framework with jscodeshift test utilities
+- ESLint and Prettier configuration
+- Example transformer with test fixtures
+- Build system with tsconfig
+
+## Project Structure
+
 ```
-
-## Usage
-
-```bash
-linaria-decomission linaria-decomission <path> [options]
-```
-
-### Options
-
-- `--dry` - Dry run (shows what would be changed without making changes)
-- `--print` - Print transformed files to stdout
-- `--parser <parser>` - Parser to use (babel|babylon|flow|ts|tsx) [default: tsx]
-- `--extensions` - File extensions to transform [default: .ts,.tsx]
-- `--ignore-pattern` - Ignore files that match this pattern
-
-### Examples
-
-```bash
-# Transform all files in src/ directory
-linaria-decomission linaria-decomission src/
-
-# Dry run to see what would be changed
-linaria-decomission linaria-decomission src/ --dry
-
-# Transform specific file types
-linaria-decomission linaria-decomission src/ --extensions .ts,.tsx
+transforms/
+├── transformer.ts          # Main transformer implementation
+├── __tests__/             # Test files
+│   └── transformer.test.ts
+└── __testfixtures__/      # Test input/output fixtures
+    ├── basic.input.tsx
+    └── basic.output.tsx
 ```
 
 ## Development
@@ -62,17 +49,23 @@ npm run lint
 npm run lint:fix
 ```
 
-## Transformer Status
+## Example Transformer
 
-🚧 **Currently in development** - The transformer is a stub implementation and needs to be completed with actual transformation logic.
+The included `transformer.ts` demonstrates basic jscodeshift usage:
 
-### Planned Features
+- Renames identifiers (e.g., `ComponentBefore` → `ComponentAfter`)
+- Uses AST-based transformations
+- Includes comprehensive test coverage
 
-- Transform `styled` components from `@linaria/react` to CSS Modules
-- Transform `css` template literals from `@linaria/core` to CSS Modules
-- Transform `cx` utility function usage
-- Generate corresponding `.module.css` files
-- Update import statements and className usage
+## Usage
+
+To use this boilerplate for your own transformer:
+
+1. Copy this repository
+2. Update `transformer.ts` with your transformation logic
+3. Add test fixtures in `__testfixtures__/`
+4. Update tests in `__tests__/`
+5. Modify `package.json` with your project details
 
 ## Contributing
 

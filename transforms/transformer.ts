@@ -27,17 +27,14 @@ export default function transformer(
   const j = api.jscodeshift;
   const root = j(fileInfo.source);
 
-  // TODO: Implement transformation logic
-  // This will include:
-  // 1. Finding Linaria imports (styled, css, cx from @linaria/core, @linaria/react)
-  // 2. Extracting CSS styles from styled components and css`` template literals
-  // 3. Generating CSS Module files
-  // 4. Replacing Linaria code with CSS Module imports and className usage
-
   console.log(`Processing file: ${fileInfo.path}`);
   console.log('Options:', options);
 
-  // For now, return source unchanged as this is just a stub
+  // Rename all identifiers named ComponentBefore -> ComponentAfter using AST
+  root
+    .find(j.Identifier, { name: 'ComponentBefore' })
+    .replaceWith(() => j.identifier('ComponentAfter'));
+
   return root.toSource({
     quote: 'single',
   });
